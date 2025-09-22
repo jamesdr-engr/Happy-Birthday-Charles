@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Charles!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      color: #333;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 20px 0;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 20px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      background: #fff;
+    }
+
+    .mySlides { 
+      display: none; 
+      animation: fade 1s ease-in-out;
+    }
+    
+    @keyframes fade {
+      from {opacity: 0.4;}
+      to {opacity: 1;}
+    }
+    
+    .mySlides img { 
+      width: 100%; 
+      height: auto;
+      display: block;
+    }
+
+    .two-pics {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+    }
+    
+    .two-pics img {
+      width: 48%;
+      max-width: 300px;
+      border-radius: 15px;
+      flex: 1 1 45%;
+    }
+
+    .caption {
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 15px;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 2rem;
+      transition: 0.3s;
+      user-select: none;
+      background-color: rgba(0,0,0,0.2);
+      border-radius: 0 5px 5px 0;
+    }
+    
+    .prev { left: 0; }
+    .next { 
+      right: 0; 
+      border-radius: 5px 0 0 5px;
+    }
+    
+    .prev:hover, .next:hover { 
+      background-color: rgba(0,0,0,0.6); 
+      color: #ffeb3b; 
+    }
+
+    .dots { 
+      text-align: center; 
+      margin: 15px 0; 
+      padding: 5px;
+    }
+    
+    .dot {
+      cursor: pointer;
+      height: 15px;
+      width: 15px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+    
+    .active, .dot:hover { 
+      background-color: #717171; 
+    }
+
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+      z-index: 999;
+    }
+
+    /* Music button */
+    #play-music {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 15px;
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    @media screen and (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .slideshow-container {
+        border-radius: 15px;
+      }
+      
+      .two-pics {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .two-pics img {
+        width: 90%;
+        max-width: none;
+      }
+      
+      .caption {
+        font-size: 1rem;
+        padding: 10px;
+      }
+      
+      .prev, .next {
+        font-size: 1.5rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <h1>🎉 Happy Birthday, Charles! 🎂</h1>
+
+  <div class="slideshow-container">
+
+    <!-- First slide with 2 pictures -->
+    <div class="mySlides fade">
+      <div class="two-pics">
+        <img src="charles sleeping.png" alt="Charles sleeping">
+        <img src="joshua garcia sleeping.jpg" alt="Joshua Garcia sleeping">
+      </div>
+      <div class="caption">Happy Birthday sa aming Joshua Garcia, WOOOOOHHHHH</div>
+    </div>
+
+    <!-- Single picture slides -->
+    <div class="mySlides fade">
+      <img src="charles study.jpg" alt="Charles studying">
+      <div class="caption">Wow, mabuting estudyante ✨</div>
+    </div>
+
+    <div class="mySlides fade">
+      <img src="charles bad boi.jpg" alt="Charles being a bad boy">
+      <div class="caption">Bad boy pala, akala ko mabuting estudyante 🖕</div>
+    </div>
+
+    <div class="mySlides fade">
+        <img src="image copy.png" alt="Charles playing basketball">
+        <div class="caption">MVP sa bball arcade, MVP din sa tropa 🏀🔥</div>
+    </div>
+
+    <div class="mySlides fade">
+        <img src="image copy 2.png" alt="Charles with friends">
+        <div class="caption">Ge dyan ka na sa kanila</div>
+    </div>
+
+    <div class="mySlides fade">
+        <img src="image copy 3.png" alt="Charles in the bathroom">
+        <div class="caption">Okay po, pero bakit sa banyo</div>
+    </div>
+
+    <div class="mySlides fade">
+        <img src="image copy 4.png" alt="Charles at Mall of Asia">
+        <div class="caption">Mall Of Asia date 💙</div>
+    </div>
+
+    <div class="mySlides fade">
+        <img src="image copy 5.png" alt="Charles graduation">
+        <div class="caption">Congrats ulit sa graduation, and say hi to tita for us 😆</div>
+    </div>
+
+    <div class="mySlides fade">
+        <img src="image copy 6.png" alt="Charles with friends">
+        <div class="caption">Happy Birthday, and miss ka na namin boi. Sana more kulitan, more gala, at more memories pa.
+        Ingat palagi, always prioritize your health, kaya kung kailangan mo mag-AWOL sa work, mag-AWOL ka, eme HAHAHA.
+        Salamat sa lahat, solid ka tol. Cheers to more years of friendship! 🥂✨</div>
+    </div>
+
+    <a class="prev" onclick="plusSlides(-1)" aria-label="Previous slide">❮</a>
+    <a class="next" onclick="plusSlides(1)" aria-label="Next slide">❯</a>
+  </div>
+
+  <!-- Dots for all 9 slides -->
+  <div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+    <span class="dot" onclick="currentSlide(6)"></span>
+    <span class="dot" onclick="currentSlide(7)"></span>
+    <span class="dot" onclick="currentSlide(8)"></span>
+    <span class="dot" onclick="currentSlide(9)"></span>
+  </div>
+
+  <!-- Music Button -->
+  <button id="play-music">▶ Play Music</button>
+  <audio id="bg-music" loop>
+    <source src="You've Got a Friend in Me.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Slideshow Script
+    let slideIndex = 0;
+    let slideInterval;
+    const slides = document.getElementsByClassName("mySlides");
+    const dots = document.getElementsByClassName("dot");
+    
+    showSlides();
+    startSlideInterval();
+    
+    function showSlides() {
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex].style.display = "block";  
+      dots[slideIndex].className += " active";
+    }
+
+    function plusSlides(n) {
+      clearInterval(slideInterval);
+      slideIndex += n;
+      if (slideIndex >= slides.length) slideIndex = 0;
+      if (slideIndex < 0) slideIndex = slides.length - 1;
+      showSlides();
+      startSlideInterval();
+    }
+
+    function currentSlide(n) {
+      clearInterval(slideInterval);
+      slideIndex = n - 1;
+      showSlides();
+      startSlideInterval();
+    }
+    
+    function startSlideInterval() {
+      slideInterval = setInterval(() => {
+        slideIndex++;
+        if (slideIndex >= slides.length) slideIndex = 0;
+        showSlides();
+      }, 4000);
+    }
+
+    // Music Script
+    const playBtn = document.getElementById("play-music");
+    const bgMusic = document.getElementById("bg-music");
+
+    playBtn.addEventListener("click", () => {
+      bgMusic.play();
+      playBtn.style.display = "none";
+    });
+
+    // Confetti Burst Script
+  const confettiCanvas = document.getElementById("confetti");
+  const ctx = confettiCanvas.getContext("2d");
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+
+  const confettiPieces = [];
+  const colors = ["#ff0", "#f0f", "#0ff", "#ff5733", "#33ff57", "#3357ff"];
+
+  function ConfettiPiece() {
+    this.x = Math.random() * confettiCanvas.width;
+    this.y = Math.random() * -confettiCanvas.height; // start above screen
+    this.size = Math.random() * 8 + 4;
+    this.speed = Math.random() * 3 + 2;
+    this.color = colors[Math.floor(Math.random() * colors.length)];
+    this.angle = Math.random() * 360;
+    this.spin = Math.random() * 0.2 - 0.1;
+  }
+
+  ConfettiPiece.prototype.update = function() {
+    this.y += this.speed;
+    this.angle += this.spin;
+  };
+
+  ConfettiPiece.prototype.draw = function() {
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.ellipse(this.x, this.y, this.size, this.size / 2, this.angle, 0, 2 * Math.PI);
+    ctx.fill();
+  };
+
+  function createConfetti() {
+    confettiPieces.length = 0; // clear old ones
+    for (let i = 0; i < 150; i++) {
+      confettiPieces.push(new ConfettiPiece());
+    }
+  }
+
+  function startConfettiBurst() {
+    createConfetti();
+
+    let duration = 5000; // confetti lasts 5 seconds
+    let end = Date.now() + duration;
+
+    function frame() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiPieces.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      }
+    }
+
+    frame();
+  }
+
+  // 🎉 Trigger confetti ONLY when the last slide is shown
+  function triggerConfettiIfLastSlide() {
+    if (slideIndex === slides.length - 1) {
+      startConfettiBurst();
+    }
+  }
+
+  // Hook into your slideshow functions
+  const oldShowSlides = showSlides;
+  showSlides = function() {
+    oldShowSlides();
+    triggerConfettiIfLastSlide();
+  };
+
+  // 🎉 Trigger confetti at the start too
+  window.addEventListener("load", () => {
+    startConfettiBurst();
+  });
+
+  </script>
+
+</body>
+</html>
